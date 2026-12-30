@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "catalog": "assets.json",
+  "entry": {"scene": "village", "spawn": "west"},
+  "stream": {"loadRadius": 1, "keepRadius": 2, "graceTicks": 30, "maxPending": 2},
+  "scenes": {
+    "village": {
+      "map": "street", "player": "hero", "camera": "follow",
+      "environment": {"ambient": [0.55,0.55,0.6]},
+      "spawns": {"west": [1.5,0,1.5], "outside": [13.5,0,2.5]},
+      "entities": [
+        {"id":"hero","prefab":"player","at":[0,0,0]},
+        {"id":"follow","prefab":"camera","at":[0,8,6],"override":{"Camera":{"target":"hero"}}}
+      ]
+    },
+    "lodge": {
+      "map": "room", "player": "hero", "camera": "follow",
+      "environment": {"ambient": [0.7,0.55,0.4]},
+      "spawns": {"entrance": [1.5,0,2.5]},
+      "entities": [
+        {"id":"hero","prefab":"player","at":[0,0,0]},
+        {"id":"follow","prefab":"camera","at":[0,8,6],"override":{"Camera":{"target":"hero"}}}
+      ]
+    }
+  },
+  "prefabs": {
+    "player": {"components":{
+      "Body":{"radius":0.25,"height":1.5},
+      "MoveIntent":{"x":0,"z":0},
+      "Sprite":{"atlas":"hero_walk","frame":"walk_0"}
+    }},
+    "camera": {"components":{"Camera":{"mode":"orthographic","height":4,"target":null}}},
+    "lamp": {
+      "components":{"Light":{"kind":"point","range":4,"intensity":2}},
+      "children":[{"id":"glint","prefab":"glint","at":[0,0.2,0]}]
+    },
+    "glint": {"components":{"ParticleEmitter":{"effect":"sparks","rate":3,"capacity":16,"seed":7,"playing":true,"space":"local"}}},
+    "door": {"components":{"Trigger":{"halfExtents":[0.4,1,0.4]},"Portal":{"scene":null,"spawn":null}}}
+  },
+  "tileSets": {
+    "paving": {
+      "0":{"surface":false},
+      "1":{"surface":true,"material":"stone","uv":[0,0,1,1]},
+      "2":{"surface":true,"material":"stone","uv":[0,0,1,1],"blocked":true}
+    }
+  },
+  "maps": {
+    "street":{"origin":[0,0,0],"tileSize":1,"chunkSize":4,"tileSet":"paving",
+      "chunks":{"0,0":"west","1,0":"square","2,0":"market","3,0":"east"}},
+    "room":{"origin":[0,0,0],"tileSize":1,"chunkSize":4,"tileSet":"paving",
+      "chunks":{"0,0":"inside"}}
+  },
+  "chunks": {
+    "west":{"layers":[{"id":"floor","y":0,"rows":["1111","1111","1111","1111"]}],
+      "entities":[{"id":"lamp","prefab":"lamp","at":[2.5,2,2.5]}]},
+    "square":{"layers":[{"id":"floor","y":0,"rows":["1111","1111","1111","1111"]}],
+      "entities":[{"id":"lamp","prefab":"lamp","at":[1.5,2,2.5],"override":{"Light":{"intensity":4}}}]},
+    "market":{"layers":[{"id":"floor","y":0,"rows":["1111","1111","1111","1111"]}],"entities":[]},
+    "east":{"layers":[{"id":"floor","y":0,"rows":["1111","1111","1111","1111"]}],
+      "entities":[{"id":"enter","prefab":"door","at":[2.5,0,1.5],"override":{"Portal":{"scene":"lodge","spawn":"entrance"}}}]},
+    "inside":{"layers":[{"id":"floor","y":0,"rows":["2222","2112","2112","2222"]}],
+      "entities":[{"id":"leave","prefab":"door","at":[2.5,0,1.5],"override":{"Portal":{"scene":"village","spawn":"outside"}}}]}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build": "town-17",
+  "scenes": {
+    "town": {"required": ["town_map"], "optional": ["sparks"]},
+    "inn": {"required": ["inn_map"], "optional": []}
+  },
+  "assets": {
+    "town_map": {"kind":"Map","url":"town.17.json","deps":{"model":"town","surface":"stone","actor":"hero_walk"}},
+    "inn_map": {"kind":"Map","url":"inn.4.json","deps":{"actor":"hero_walk"}},
+    "town": {"kind":"Mesh","url":"town.2.mesh.json","deps":{}},
+    "stone": {"kind":"Material","url":"stone.6.json","deps":{"shader":"lit","albedo":"stone_png"}},
+    "lit": {"kind":"Shader","url":"lit.3.wgsl","deps":{},"layout":"world-v1","vs":"vs_main","fs":"fs_main"},
+    "stone_png": {"kind":"Texture","url":"stone.5.png","deps":{},"color":"srgb","filter":"linear"},
+    "hero_walk": {"kind":"SpriteAtlas","url":"hero.3.atlas.json","deps":{"page":"hero_png","shader":"lit"}},
+    "hero_png": {"kind":"Texture","url":"hero.9.png","deps":{},"color":"srgb","filter":"nearest"},
+    "sparks": {"kind":"ParticleEffect","url":"sparks.2.json","deps":{"atlas":"spark_atlas"}},
+    "spark_atlas": {"kind":"SpriteAtlas","url":"spark.1.atlas.json","deps":{"page":"spark_png","shader":"lit"}},
+    "spark_png": {"kind":"Texture","url":"spark.1.png","deps":{},"color":"srgb","filter":"nearest"}
+  }
+}

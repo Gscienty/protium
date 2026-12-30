@@ -1,0 +1,35 @@
+{
+  "schema":1, "tickRate":60, "animation":"hero-animation.json",
+  "teams":{"heroes":["monsters"],"monsters":["heroes"]},
+  "hitBoxes":{
+    "blade":{"shape":"Sector","range":1.5,"halfAngleDeg":45,"minY":0.2,"maxY":1.4,"lineOfSight":true}
+  },
+  "skills":{
+    "slash":{"action":"attack","state":"Attack","mana":0,"cooldown":24,"marker":"Melee","hitBox":"blade","damage":"cut"},
+    "fireball":{"action":"skill","state":"Skill","mana":8,"cooldown":120,"marker":"Cast","projectile":"ember"}
+  },
+  "projectiles":{
+    "ember":{"shape":"Sphere","height":0.8,"radius":0.12,"speed":6,"lifetime":90,"maxHits":1,"damage":"flame","visual":"orange"}
+  },
+  "damage":{
+    "cut":{"element":"physical","base":10,"powerBp":0},
+    "flame":{"element":"fire","base":20,"powerBp":0,"onHit":"burn"},
+    "scorch":{"element":"fire","base":4,"powerBp":0}
+  },
+  "buffs":{
+    "burn":{"duration":91,"period":30,"damage":"scorch","policy":"refresh","maxStacks":1,"visual":"orange"}
+  },
+  "visuals":{"orange":{"kind":"PointLight","color":[1,0.35,0.04],"intensity":2,"range":2}},
+  "hero":{
+    "Combatant":{"team":"heroes","hp":50,"maxHp":50,"mana":16,"maxMana":16,"power":5,"armor":0,"fireResistBp":0,"shield":0},
+    "HurtBox":{"radius":0.25,"height":1.5,"offsetY":0},
+    "SkillBook":{"skills":["slash","fireball"]},
+    "SkillIntent":{"skill":"none","x":0,"z":0}
+  },
+  "target":{
+    "Transform":{"x":2.1,"y":0,"z":2},
+    "Combatant":{"team":"monsters","hp":40,"maxHp":40,"mana":0,"maxMana":0,"power":0,"armor":2,"fireResistBp":0,"shield":0},
+    "HurtBox":{"radius":0.25,"height":1.5,"offsetY":0},
+    "Sprite":{"atlas":"hero_actions_atlas","frame":"idle_W_0"}
+  }
+}

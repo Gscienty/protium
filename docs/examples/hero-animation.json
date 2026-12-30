@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "hero_actions",
+  "tickRate": 60,
+  "atlas": {
+    "id": "hero_actions_atlas", "image": "hero-actions.png", "shader": "lit",
+    "imageSize": [960,512], "cell": [48,64], "pivot": [24,56], "ppu": 32,
+    "rows": ["S","SW","W","NW","N","NE","E","SE"]
+  },
+  "directions": {"hysteresisDeg": 5, "initialXZ": [0,1]},
+  "clips": {
+    "idle": {"column":0,"ticks":[30,30],"loop":true,"events":[]},
+    "walk": {"column":2,"ticks":[6,6,6,6,6,6],"loop":true,
+      "events":[{"at":6,"kind":"Footstep","foot":"left"},{"at":24,"kind":"Footstep","foot":"right"}]},
+    "slash": {"column":8,"ticks":[4,4,3,3,4,6],"loop":false,
+      "events":[{"at":4,"kind":"Swing"},{"at":8,"kind":"Melee","range":1.5,"halfAngleDeg":45,"damage":10}]},
+    "fire": {"column":14,"ticks":[6,6,6,4,6,8],"loop":false,
+      "events":[{"at":0,"kind":"Charge"},{"at":18,"kind":"Cast","projectile":"ember","speed":6,"damage":20}]}
+  },
+  "machine": {
+    "initial":"Idle",
+    "states": {
+      "Idle":{"clip":"idle","lockMotion":false},
+      "Walk":{"clip":"walk","lockMotion":false},
+      "Attack":{"clip":"slash","lockMotion":true},
+      "Skill":{"clip":"fire","lockMotion":true}
+    },
+    "transitions": [
+      {"from":["Idle","Walk"],"when":"skill","to":"Skill","priority":40},
+      {"from":["Idle","Walk"],"when":"attack","to":"Attack","priority":30},
+      {"from":["Attack","Skill"],"when":"finished","to":"Idle","priority":20},
+      {"from":["Idle"],"when":"moving","to":"Walk","priority":10},
+      {"from":["Walk"],"when":"stopped","to":"Idle","priority":10}
+    ],
+    "startSpeed":0.10,"stopSpeed":0.05,"skillCooldownTicks":120
+  },
+  "projectiles":{"ember":{"radius":0.12,"height":0.8,"lifetimeTicks":90}},
+  "actor":{
+    "Transform":{"x":1,"y":0,"z":2},
+    "Body":{"radius":0.25,"height":1.5},
+    "MoveIntent":{"x":0,"z":0},
+    "Sprite":{"atlas":"hero_actions_atlas","frame":"idle_S_0"},
+    "Animator":{"animation":"hero_actions"},
+    "AnimationIntent":{"action":"none","faceX":0,"faceZ":0}
+  }
+}

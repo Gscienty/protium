@@ -1,0 +1,17 @@
+{
+  "spawn": [1,0,2],
+  "body": {"radius":0.25,"height":1.5,"stepUp":0.25,"snapDown":0.3,"maxSlopeDeg":30,"skin":0.01},
+  "surfaces": [
+    {"id":"road","rect":[0,0,8,4],"y":0,"links":["side"]},
+    {"id":"side","rect":[0,4,2,4],"y":0,"links":["road","approach"]},
+    {"id":"approach","rect":[0,8,5,2],"y":0,"links":["side","ramp"]},
+    {"id":"ramp","rect":[3,4,2,4],"y":2,"riseZ":-2,"links":["approach","bridge"]},
+    {"id":"bridge","rect":[3,0,2,4],"y":2,"thickness":0.2,"links":["ramp"]}
+  ],
+  "obstacles":[{"id":"pillar","min":[3.1,0,0.4],"max":[3.5,1.8,0.8]}],
+  "zones":[{"id":"bell","center":[4,2.5,2],"halfExtents":[0.4,0.5,0.4],"support":"bridge"}],
+  "paths":{
+    "under":[[1,2],[6,2]],
+    "over":[[1,2],[1,9],[4,9],[4,2]]
+  }
+}
