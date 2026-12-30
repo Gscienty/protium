@@ -1,36 +1,27 @@
-mod blend;
-mod color_space;
-mod dst_region;
-mod fill_rule;
-mod glentity;
-mod glhandler;
-mod glprogram;
-mod graphics;
-mod graphics_context;
-mod image;
-mod location_cache;
-mod pixels_args;
+//! Single-camera forward renderer. Keep uploaded meshes and textures across frames.
+//! Coordinates are right handed, Y up. Colors and light intensities are linear.
+mod batch;
+mod bindings;
+mod device;
+mod frame;
+mod material;
+mod particles;
+mod passes;
+mod pipeline;
+mod resources;
+mod scene;
 mod shader;
-mod shader_type;
-mod uniform_variable;
+mod sprite;
+#[cfg(test)]
+mod tests;
+mod upload;
 
-pub type ProgramID = usize;
-pub type ShaderID = usize;
-pub type TextureID = usize;
-pub type BufferID = usize;
-pub type FramebufferID = usize;
-pub type RenderbufferID = usize;
-pub type VertexArrayID = usize;
-pub type UniformLocationID = usize;
-
-pub use color_space::ColorSpace;
-
-pub use blend::{BLEND_CLEAR, BLEND_COPY, BLEND_DEFAULT, BLEND_SOURCE_OVER, Blend};
-pub(super) use dst_region::DstRegion;
-pub use fill_rule::FillRule;
-pub use glprogram::{GLVertexLayout, GLVertexLayoutPart};
-pub(super) use graphics::Graphics;
-pub(crate) use image::Image;
-pub(crate) use pixels_args::PixelsArgs;
-pub(super) use shader::Shader;
-pub use shader_type::{ShaderBasicType, ShaderType};
+pub use batch::Stats;
+pub use device::Driver;
+pub use frame::Frame;
+pub use glam::{Mat4, Vec2, Vec3, Vec4};
+pub use material::{Alpha, Material};
+pub use particles::{Effect, Particle, ParticleEmitter};
+pub use resources::{Mesh, Texture, Vertex};
+pub use scene::{Camera, Environment, Light, LightKind, Shadow};
+pub use sprite::{Billboard, Sprite};
